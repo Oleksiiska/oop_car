@@ -1,6 +1,8 @@
 package main;
 
 import main.car.Car;
+import main.constants.AppConstants;
+import main.simulation.TripSimulator;
 
 public class Main {
     public static void main(String[] args) {
@@ -8,55 +10,24 @@ public class Main {
         myCar.setMileage(10000.0f);
         myCar.setFuelLevel(50.0f);
 
-        System.out.println("----------");
-        System.out.println("Початкова інформація про автомобіль:");
+        System.out.println(AppConstants.DOUBLE_SEPARATOR);
         myCar.getInfo();
-        System.out.println("----------");
 
-        try {
-            System.out.println("Спроба поїздки на 150 км:");
-            myCar.drive(150.0f);
-            System.out.println("----------");
-            myCar.getInfo();
-            System.out.println("----------");
+        TripSimulator simulator = new TripSimulator(myCar);
 
-            System.out.println("Поїздки до поломки шини або нестачі палива:");
-            int attempts = 0;
-            while (attempts < 10) {
-                try {
-                    myCar.drive(100.0f);
-                    System.out.println("Поїздка " + (attempts + 1) + " успішна.");
-                } catch (IllegalStateException e) {
-                    System.out.println("Помилка: " + e.getMessage());
-                    if (e.getMessage().contains("Недостатньо палива")) {
-                        myCar.refuel(30.0f);
-                    } else if (e.getMessage().contains("шина")) {
-                        String message = e.getMessage();
-                        int tireIndex = Integer.parseInt(message.replaceAll("[^0-9]", "")) - 1;
-                        myCar.repairTire(tireIndex);
-                    }
-                    System.out.println("----------");
-                    myCar.getInfo();
-                    System.out.println("----------");
-                }
-                attempts++;
-            }
-            System.out.println("----------");
+        System.out.println("Спроба поїздки на 150 км:");
+        simulator.simulateTrip(150.0f, 1);
 
-            System.out.println("Поїздка після всіх спроб:");
-            myCar.drive(100.0f);
-            myCar.getInfo();
-            System.out.println("----------");
+        System.out.println("Поїздки до поломки шини або нестачі палива:");
+        simulator.simulateTrip(100.0f, 10);
 
-        } catch (IllegalStateException e) {
-            System.out.println("Помилка: " + e.getMessage());
-            if (e.getMessage().contains("Недостатньо палива")) {
-                myCar.refuel(30.0f);
-                System.out.println("----------");
-                myCar.getInfo();
-                System.out.println("----------");
-            }
-            System.out.println("----------");
-        }
+        System.out.println(AppConstants.DOUBLE_SEPARATOR);
+
+        System.out.println("Фінальна поїздка:");
+        simulator.simulateTrip(100.0f, 1);
+
+        myCar.getInfo();
+        System.out.println(AppConstants.DOUBLE_SEPARATOR);
     }
 }
+

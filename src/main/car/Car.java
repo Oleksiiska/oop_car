@@ -1,5 +1,7 @@
 package main.car;
 
+import main.constants.AppConstants;
+
 public class Car {
 
     public final String brand;
@@ -8,7 +10,7 @@ public class Car {
 
     private float mileage;
     private float fuelLevel;
-    private Tire[] tires;
+    private final Tire[] tires;
 
     public Car(String brand, String model, int year) {
         this.brand = brand;
@@ -26,7 +28,7 @@ public class Car {
     }
 
     public void setFuelLevel(float fuelLevel) {
-        if ((fuelLevel < 0) || (fuelLevel > 100)) {
+        if ((fuelLevel < AppConstants.DEFAULT_MIN_FUEL_LEVEL) || (fuelLevel > AppConstants.DEFAULT_MAX_FUEL_LEVEL)) {
             throw new IllegalArgumentException("Рівень палива не може бути менше за 0 та більше за 100!");
         }
         this.fuelLevel = fuelLevel;
@@ -64,8 +66,8 @@ public class Car {
 
     public void refuel(float fuel) {
         fuelLevel += fuel;
-        if (fuelLevel > 100) {
-            fuelLevel = 100;
+        if (fuelLevel > AppConstants.DEFAULT_MAX_FUEL_LEVEL) {
+            fuelLevel = AppConstants.DEFAULT_MAX_FUEL_LEVEL;
         }
     }
 
@@ -78,6 +80,9 @@ public class Car {
     }
 
     public void getInfo() {
+        System.out.println(AppConstants.SEPARATOR);
+        System.out.println("Iнформація про автомобіль:");
+
         System.out.println("Brand: " + brand);
         System.out.println("Model: " + model);
         System.out.println("Year: " + year);
@@ -87,6 +92,8 @@ public class Car {
         for (int i = 0; i < tires.length; i++) {
             System.out.println("Шина " + (i + 1) + ": " + (tires[i].isDamaged() ? "Пошкоджена" : "Ціла"));
         }
+
+        System.out.println(AppConstants.SEPARATOR);
     }
 
 }

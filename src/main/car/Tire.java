@@ -1,10 +1,10 @@
 package main.car;
 
+import main.constants.AppConstants;
 import java.util.Random;
 
 class Tire {
     private boolean isDamaged;
-    private static final double breakProbabilitu = 0.05; /*Ймовірність поломки (5%)*/
     private static final Random random = new Random();
 
     public Tire() {
@@ -12,11 +12,11 @@ class Tire {
     }
 
     public boolean checkForDamage() {
-        if (!isDamaged && random.nextDouble() < breakProbabilitu) {
+        if (!isDamaged && random.nextDouble() < AppConstants.BREAK_PROBABILITY) {
             isDamaged = true;
-            return true;
         }
-        return false;
+
+        return isDamaged;
     }
 
     public boolean isDamaged() {
